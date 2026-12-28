@@ -313,13 +313,20 @@ json2html.createJSON2HTMLTransformer = function( isInStreaming, transformer, tra
                     };
                     break;
             };
-
-            statusStack[ depth * 6 +  6 ] = isXHTMLOrXML;
-            statusStack[ depth * 6 +  7 ] = currentVNode;
-            statusStack[ depth * 6 +  8 ] = endTagRequired;
-            statusStack[ depth * 6 +  9 ] = escapeForHTMLDisabled;
-            statusStack[ depth * 6 + 10 ] = hasChildren;
-            statusStack[ depth * 6 + 11 ] = isXHTMLOrXMLOrVML;
+            statusStack.splice( depth * 6 + 6, 6,
+                isXHTMLOrXML,
+                currentVNode,
+                endTagRequired,
+                escapeForHTMLDisabled,
+                hasChildren,
+                isXHTMLOrXMLOrVML
+            );
+            // statusStack[ depth * 6 +  6 ] = isXHTMLOrXML;
+            // statusStack[ depth * 6 +  7 ] = currentVNode;
+            // statusStack[ depth * 6 +  8 ] = endTagRequired;
+            // statusStack[ depth * 6 +  9 ] = escapeForHTMLDisabled;
+            // statusStack[ depth * 6 + 10 ] = hasChildren;
+            // statusStack[ depth * 6 + 11 ] = isXHTMLOrXMLOrVML;
 
             j !== -1 && transformer.queue( chunk.join( '' ) );
         },
@@ -350,7 +357,8 @@ json2html.createJSON2HTMLTransformer = function( isInStreaming, transformer, tra
                 isXHTMLOrXMLOrVML     = statusStack[ depth * 6 + 11 ];
 
             if( depth * 6 + 6 < statusStack.length ){
-                statusStack.length = depth * 6 + 6;
+                statusStack.splice(depth * 6 + 6, 6);
+                // statusStack.length = depth * 6 + 6;
             };
 
             switch( m_getNodeType( currentJSONNode ) ){

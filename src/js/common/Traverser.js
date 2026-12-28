@@ -44,7 +44,7 @@ htmljson.Traverser.traverseAllDescendantNodes = function( rootHTMLJson, onEnterN
         depthX3        = 0,
         operation      = onEnterNode( rootHTMLJson, null, -1, depthX3 / 3 ),
         currentIndex   = -1,
-        tuple          = [ currentIndex, rootHTMLJson, childNodeStart ],
+        tuple          = [ rootHTMLJson, childNodeStart, currentIndex ],
         treeIsUpdated  = false,
         childNode;
 
@@ -72,11 +72,17 @@ htmljson.Traverser.traverseAllDescendantNodes = function( rootHTMLJson, onEnterN
                         treeIsUpdated = true;
                     };
                     if( m_hasChildren( childNode ) ){
-                        tuple[ depthX3 + 0 ] = currentIndex;
+                        tuple.splice( depthX3 + 2, 1,
+                        /* depthX3 + 2 */ currentIndex,
+                        /* depthX3 + 3 */ parentNode     = childNode,
+                        /* depthX3 + 4 */ childNodeStart = m_getChildNodeStartIndex( childNode ),
+                        /* depthX3 + 5 */ currentIndex   = -1
+                        );
+                        // tuple[ depthX3 + 2 ] = currentIndex;
                         depthX3 += 3;
-                        tuple[ depthX3 + 0 ] = currentIndex   = -1;
-                        tuple[ depthX3 + 1 ] = parentNode     = childNode;
-                        tuple[ depthX3 + 2 ] = childNodeStart = m_getChildNodeStartIndex( childNode );
+                        // tuple[ depthX3 + 0 ] = parentNode     = childNode;
+                        // tuple[ depthX3 + 1 ] = childNodeStart = m_getChildNodeStartIndex( childNode );
+                        // tuple[ depthX3 + 2 ] = currentIndex   = -1;
                         continue;
                     } else if( !opt_onLeaveNode ){
                         continue;
@@ -86,11 +92,12 @@ htmljson.Traverser.traverseAllDescendantNodes = function( rootHTMLJson, onEnterN
                 if( depthX3 === 0 ){
                     break;
                 };
-                tuple.length = depthX3;
+                tuple.splice( depthX3, 3 );
+                // tuple.length = depthX3;
                 depthX3 -= 3;
-                currentIndex   = tuple[ depthX3 + 0 ];
-                parentNode     = tuple[ depthX3 + 1 ];
-                childNodeStart = tuple[ depthX3 + 2 ];
+                parentNode     = tuple[ depthX3 + 0 ];
+                childNodeStart = tuple[ depthX3 + 1 ];
+                currentIndex   = tuple[ depthX3 + 2 ];
                 if( !opt_onLeaveNode ){
                     continue;
                 };

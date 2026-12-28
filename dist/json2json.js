@@ -95,11 +95,11 @@ core.deepCopy = function(a) {
   for (a = [e, f = a, h = d]; 0 <= b;) {
     var k = e.shift();
     if (null != k) {
-      var p = f[k];
-      c = core.isArray(p);
+      var q = f[k];
+      c = core.isArray(q);
       k = h[k] = c ? [] : {};
-      c = c ? _copyPrimitivesAndListUncopiedIndexes(p, k) : _copyPrimitivesAndListUncopiedKeys(p, k);
-      c.length && (b += 3, a.push(e = c, f = p, h = k));
+      c = c ? _copyPrimitivesAndListUncopiedIndexes(q, k) : _copyPrimitivesAndListUncopiedKeys(q, k);
+      c.length && (b += 3, a.push(e = c, f = q, h = k));
     } else {
       a.length = b, b -= 3, e = a[b + 0], f = a[b + 1], h = a[b + 2];
     }
@@ -107,14 +107,14 @@ core.deepCopy = function(a) {
   return d;
 };
 core.deepCopySafe = function(a) {
-  var b = 0, c = core.isArray(a), d = c ? [] : {}, e = c ? _copyPrimitivesAndListUncopiedIndexes(a, d) : core.isObject(a) ? _copyPrimitivesAndListUncopiedKeys(a, d) : null, f = [a], h = [d], k = 1, p, x;
+  var b = 0, c = core.isArray(a), d = c ? [] : {}, e = c ? _copyPrimitivesAndListUncopiedIndexes(a, d) : core.isObject(a) ? _copyPrimitivesAndListUncopiedKeys(a, d) : null, f = [a], h = [d], k = 1, q, x;
   if (null === e) {
     return a;
   }
-  for (a = [e, p = a, x = d]; 0 <= b;) {
+  for (a = [e, q = a, x = d]; 0 <= b;) {
     var u = e.shift();
     if (null != u) {
-      var z = p[u];
+      var z = q[u];
       a: {
         for (c = k; c;) {
           if (f[--c] === z) {
@@ -124,9 +124,9 @@ core.deepCopySafe = function(a) {
         }
         c = void 0;
       }
-      c ? x[u] = c : (c = core.isArray(z), u = x[u] = c ? [] : {}, c = c ? _copyPrimitivesAndListUncopiedIndexes(z, u) : _copyPrimitivesAndListUncopiedKeys(z, u), f[k] = z, h[k] = u, k++, c.length && (b += 3, a.push(e = c, p = z, x = u)));
+      c ? x[u] = c : (c = core.isArray(z), u = x[u] = c ? [] : {}, c = c ? _copyPrimitivesAndListUncopiedIndexes(z, u) : _copyPrimitivesAndListUncopiedKeys(z, u), f[k] = z, h[k] = u, k++, c.length && (b += 3, a.push(e = c, q = z, x = u)));
     } else {
-      a.length = b, b -= 3, e = a[b + 0], p = a[b + 1], x = a[b + 2];
+      a.length = b, b -= 3, e = a[b + 0], q = a[b + 1], x = a[b + 2];
     }
   }
   return d;
@@ -137,7 +137,7 @@ htmljson.Traverser.LeaveHandler = {};
 var VISITOR_OPTION = {REMOVED:-1, NONE:0, INSERTED_BEFORER:1, BREAK:Infinity, SKIP:-Infinity};
 htmljson.Traverser.VISITOR_OPTION = VISITOR_OPTION;
 htmljson.Traverser.traverseAllDescendantNodes = function(a, b, c) {
-  var d = a, e = m_getChildNodeStartIndex(d), f = 0, h = b(a, null, -1, f / 3), k = -1, p = [k, a, e], x = !1;
+  var d = a, e = m_getChildNodeStartIndex(d), f = 0, h = b(a, null, -1, f / 3), k = -1, q = [a, e, k], x = !1;
   if (h === VISITOR_OPTION.BREAK || h === VISITOR_OPTION.SKIP) {
     return !1;
   }
@@ -158,11 +158,8 @@ htmljson.Traverser.traverseAllDescendantNodes = function(a, b, c) {
           continue;
         } else {
           if (VISITOR_OPTION.INSERTED_BEFORER <= h && (k += h, x = !0), m_hasChildren(u)) {
-            p[f + 0] = k;
+            q.splice(f + 2, 1, k, d = u, e = m_getChildNodeStartIndex(u), k = -1);
             f += 3;
-            p[f + 0] = k = -1;
-            p[f + 1] = d = u;
-            p[f + 2] = e = m_getChildNodeStartIndex(u);
             continue;
           } else if (!c) {
             continue;
@@ -172,11 +169,11 @@ htmljson.Traverser.traverseAllDescendantNodes = function(a, b, c) {
         if (0 === f) {
           break;
         }
-        p.length = f;
+        q.splice(f, 3);
         f -= 3;
-        k = p[f + 0];
-        d = p[f + 1];
-        e = p[f + 2];
+        d = q[f + 0];
+        e = q[f + 1];
+        k = q[f + 2];
         if (!c) {
           continue;
         }
@@ -1065,7 +1062,7 @@ var $jscomp$scope$m1534190617$0$exec = function(a, b, c, d, e) {
   function k() {
     b.onParseProgress && b.onParseProgress(1 - a.length / d, $jscomp$scope$m1534190617$0$exec, [a, b, c, d, e]);
   }
-  function p(C) {
+  function q(C) {
     b.onParseError && b.onParseError(C);
   }
   function x(C) {
@@ -1084,7 +1081,7 @@ var $jscomp$scope$m1534190617$0$exec = function(a, b, c, d, e) {
     if (2 === g) {
       g = a.substring(2, t), a = a.substr(m), htmlparser.DEFINE.USE_XHTML && htmlparser.isNamespacedTag(g) || (g = g.toLowerCase()), htmlparser.VOID_ELEMENTS[g] || u(C, g, !1);
     } else {
-      return p(a), !0;
+      return q(a), !0;
     }
   }
   function u(C, g, r) {
@@ -1111,14 +1108,14 @@ var $jscomp$scope$m1534190617$0$exec = function(a, b, c, d, e) {
     function r(K) {
       var M = a.substring(H, F);
       htmlparser.DEFINE.USE_XHTML && htmlparser.isNamespacedTag(A) || (M = M.toLowerCase());
-      q = q || {};
-      q[M] = null != K ? htmlparser.unescapeAttrValue(a.substring(D, K)) : !0;
+      p = p || {};
+      p[M] = null != K ? htmlparser.unescapeAttrValue(a.substring(D, K)) : !0;
     }
     function m() {
       (y = "/>" === a.substr(n, 2)) && ++n;
       return y;
     }
-    for (var l = 1, t = a.length, n = 2, q = null, y = !1, w, H, F, D, A, N, L; n < t && 9 > l; ++n) {
+    for (var l = 1, t = a.length, n = 2, p = null, y = !1, w, H, F, D, A, N, L; n < t && 9 > l; ++n) {
       switch(w = a.charAt(n), l) {
         case 1:
           htmlparser.isWhitespace(w) ? (l = 2, g(n)) : ">" === w ? (l = 9, g(n)) : m() && (l = 9, g(n - 1));
@@ -1146,7 +1143,7 @@ var $jscomp$scope$m1534190617$0$exec = function(a, b, c, d, e) {
     if (9 === l) {
       if (!htmlparser.DEFINE.USE_XHTML || !htmlparser.isNamespacedTag(A)) {
         for (; E;) {
-          if (htmlparser.OMITTABLE_END_TAG_ELEMENTS_WITH_CHILDREN[E] && !htmlparser.OMITTABLE_END_TAG_ELEMENTS_WITH_CHILDREN[E][A]) {
+          if ((l = htmlparser.OMITTABLE_END_TAG_ELEMENTS_WITH_CHILDREN[E]) && !l[A]) {
             u(C, E, !1);
           } else {
             break;
@@ -1155,11 +1152,11 @@ var $jscomp$scope$m1534190617$0$exec = function(a, b, c, d, e) {
       }
       (y = y || !!htmlparser.VOID_ELEMENTS[A]) || (E = c[c.length] = A);
       a = a.substr(n);
-      if (!0 === b.onParseStartTag(A, q, y, n) && htmlparser.DEFINE.USE_PAUSE) {
+      if (!0 === b.onParseStartTag(A, p, y, n) && htmlparser.DEFINE.USE_PAUSE) {
         return k(), !0;
       }
     } else {
-      return p(a), !0;
+      return q(a), !0;
     }
   }
   var v = -1, E = "", I;
@@ -1180,7 +1177,7 @@ var $jscomp$scope$m1534190617$0$exec = function(a, b, c, d, e) {
             return;
           }
         } else {
-          p(a);
+          q(a);
           return;
         }
       } else if (htmlparser.DEFINE.USE_PROCESSING_INSTRUCTION && a.indexOf("<?") === v) {
@@ -1194,7 +1191,7 @@ var $jscomp$scope$m1534190617$0$exec = function(a, b, c, d, e) {
             return;
           }
         } else {
-          p(a);
+          q(a);
           return;
         }
       } else if (a.indexOf("</", v) === v && htmlparser.isAlphabet(a.charAt(v + 2))) {
@@ -1227,7 +1224,7 @@ var $jscomp$scope$m1534190617$0$exec = function(a, b, c, d, e) {
             return;
           }
         } else {
-          p(a);
+          q(a);
           return;
         }
       } else if (htmlparser.DEFINE.USE_CDATA_SECTION && a.indexOf("<![CDATA[") === v) {
@@ -1241,7 +1238,7 @@ var $jscomp$scope$m1534190617$0$exec = function(a, b, c, d, e) {
             return;
           }
         } else {
-          p(a);
+          q(a);
           return;
         }
       } else if (htmlparser.DEFINE.USE_DOCUMENT_TYPE_NODE && (a.indexOf("<!DOCTYPE ") === v || a.indexOf("<!doctype ") === v)) {
@@ -1251,7 +1248,7 @@ var $jscomp$scope$m1534190617$0$exec = function(a, b, c, d, e) {
             return;
           }
         } else {
-          p(a);
+          q(a);
           return;
         }
       } else {
@@ -1446,7 +1443,7 @@ function m_parseCSSText(a) {
     f = f || {};
     f[m_trimTrailingChar(u, " ")] = "0px" === z ? 0 : m_tryToFiniteNumber(m_trimTrailingChar(z, " "));
   }
-  for (var c = 0, d = a.length, e = 0, f = null, h, k, p = "", x; e < d; ++e) {
+  for (var c = 0, d = a.length, e = 0, f = null, h, k, q = "", x; e < d; ++e) {
     h = a.charAt(e);
     switch(c) {
       case 0:
@@ -1465,10 +1462,10 @@ function m_parseCSSText(a) {
         k = e;
         c = 3;
       case 3:
-        '"' === h || "'" === h ? (p = h, c = 4) : ";" === h && (b(x, a.substring(k, e)), c = 0);
+        '"' === h || "'" === h ? (q = h, c = 4) : ";" === h && (b(x, a.substring(k, e)), c = 0);
         break;
       case 4:
-        p === h && (p = "", c = 3);
+        q === h && (q = "", c = 3);
     }
     3 <= c && b(x, a.substring(k));
   }
@@ -1477,11 +1474,11 @@ function m_parseCSSText(a) {
 function m_createVNodeFromHTMLJson(a, b) {
   var c, d;
   htmljson.Traverser.traverseAllDescendantNodes(a, function(e, f, h, k) {
-    function p(v, E, I) {
+    function q(v, E, I) {
       c ? (k < d.length && (d.length = k), v = d[d.length - 1].insertNodeLast(v, E, I), m_hasChildren(e) && (d[k] = v)) : (c = new VNode(b, 0, v, E, I), d = [c]);
     }
     if (m_isStringOrNumber(e)) {
-      p(htmljson.NODE_TYPE.TEXT_NODE, e);
+      q(htmljson.NODE_TYPE.TEXT_NODE, e);
     } else {
       f = e[0];
       h = e[1];
@@ -1490,20 +1487,20 @@ function m_createVNodeFromHTMLJson(a, b) {
         case htmljson.NODE_TYPE.DOCUMENT_NODE:
         case htmljson.NODE_TYPE.COND_CMT_HIDE_LOWER:
         case htmljson.NODE_TYPE.NETSCAPE4_COND_CMT_HIDE_LOWER:
-          p(f, h);
+          q(f, h);
           break;
         case htmljson.NODE_TYPE.DOCUMENT_FRAGMENT_NODE:
-          p(f);
+          q(f);
           break;
         case htmljson.NODE_TYPE.TEXT_NODE:
         case htmljson.NODE_TYPE.CDATA_SECTION:
         case htmljson.NODE_TYPE.COMMENT_NODE:
         case htmljson.NODE_TYPE.COND_CMT_SHOW_LOWER_START:
         case htmljson.NODE_TYPE.ELEMENT_END_TAG:
-          p(f, h);
+          q(f, h);
           break;
         case htmljson.NODE_TYPE.COND_CMT_SHOW_LOWER_END:
-          p(f);
+          q(f);
           break;
         case htmljson.NODE_TYPE.PROCESSING_INSTRUCTION:
           x = [];
@@ -1511,13 +1508,13 @@ function m_createVNodeFromHTMLJson(a, b) {
           for (z = e.length; u < z; ++u) {
             x[u - 2] = e[u];
           }
-          p(f, h, z - 2 ? x : null);
+          q(f, h, z - 2 ? x : null);
           break;
         case htmljson.NODE_TYPE.ELEMENT_NODE:
         case htmljson.NODE_TYPE.ELEMENT_START_TAG:
           u = h, x = 2;
         default:
-          core.isString(u) && p(1 === x ? htmljson.NODE_TYPE.ELEMENT_NODE : f, u, e[x]);
+          core.isString(u) && q(1 === x ? htmljson.NODE_TYPE.ELEMENT_NODE : f, u, e[x]);
       }
     }
     if (b) {
@@ -1530,9 +1527,9 @@ function m_createVNodeFromHTMLJson(a, b) {
   core.isArray(a) ? (a[0] !== htmljson.NODE_TYPE.DOCUMENT_NODE && a[0] !== htmljson.NODE_TYPE.DOCUMENT_FRAGMENT_NODE && (a = [htmljson.NODE_TYPE.DOCUMENT_FRAGMENT_NODE, a]), json2json.process(a, b, c, e, f), d && dispatchDocumentReadyEvent(d, a)) : htmljson.DEFINE.DEBUG && e && e("Invalid html.json document!");
 }, process:function(a, b, c, d, e) {
   function f(g, r, m) {
-    function l(q, y) {
-      for (; 0 <= g.indexOf(q);) {
-        g = g.split(q).join(y);
+    function l(p, y) {
+      for (; 0 <= g.indexOf(p);) {
+        g = g.split(p).join(y);
       }
     }
     m && (g = g.replace(/([\uFF01-\uFF60\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF])\s([\uFF01-\uFF60\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF])/g, "$1$2"));
@@ -1559,15 +1556,15 @@ function m_createVNodeFromHTMLJson(a, b) {
     return r;
   }
   function k(g, r) {
-    function m(q) {
-      return q.split("\n").join("").split("\t").join("").split("\f").join("").split(" ").join("");
+    function m(p) {
+      return p.split("\n").join("").split("\t").join("").split("\f").join("").split(" ").join("");
     }
     var l;
-    for (htmljson.Traverser.traverseAllDescendantNodes(g, function(q, y, w, H) {
-      if (m_getNodeType(q) === htmljson.NODE_TYPE.TEXT_NODE) {
-        q = "" + (m_isStringOrNumber(q) ? q : q[1]);
-        if (m(q)) {
-          return y.splice(w, 1, r ? m_trimLeadingChar(q, "\n") : m_trimLeadingChars(q, "\n\t\f ")), htmljson.Traverser.VISITOR_OPTION.BREAK;
+    for (htmljson.Traverser.traverseAllDescendantNodes(g, function(p, y, w, H) {
+      if (m_getNodeType(p) === htmljson.NODE_TYPE.TEXT_NODE) {
+        p = "" + (m_isStringOrNumber(p) ? p : p[1]);
+        if (m(p)) {
+          return y.splice(w, 1, r ? m_trimLeadingChar(p, "\n") : m_trimLeadingChars(p, "\n\t\f ")), htmljson.Traverser.VISITOR_OPTION.BREAK;
         }
         y.splice(w, 1);
         return htmljson.Traverser.VISITOR_OPTION.REMOVED;
@@ -1585,19 +1582,19 @@ function m_createVNodeFromHTMLJson(a, b) {
       }
     }
   }
-  function p(g) {
+  function q(g) {
     for (var r; htmljson.Traverser.traverseAllDescendantNodes(g, function(m, l, t, n) {
       if (m_getNodeType(m) === htmljson.NODE_TYPE.TEXT_NODE) {
-        var q = (n = h(g)) ? l === n[1] && t === n[2] : !1;
+        var p = (n = h(g)) ? l === n[1] && t === n[2] : !1;
         n = "" + (m_isStringOrNumber(m) ? m : m[1]);
         n = n.split("\n");
         var y = 0;
-        for (q = n.length - (q ? 0 : 1); y < q; ++y) {
+        for (p = n.length - (p ? 0 : 1); y < p; ++y) {
           n[y] = m_trimTrailingChars(n[y], "\t\f ");
         }
         n = n.join("\n");
         if ("\n" === n && r) {
-          return m = r[0], q = r[1], y = r[2], m_isStringOrNumber(m) ? q[y] += n : m[1] += n, l.splice(t, 1), htmljson.Traverser.VISITOR_OPTION.REMOVED;
+          return m = r[0], p = r[1], y = r[2], m_isStringOrNumber(m) ? p[y] += n : m[1] += n, l.splice(t, 1), htmljson.Traverser.VISITOR_OPTION.REMOVED;
         }
         m_isStringOrNumber(m) ? l[t] = n : m[1] = n;
         r = [m, l, t];
@@ -1606,10 +1603,10 @@ function m_createVNodeFromHTMLJson(a, b) {
     }
   }
   function x(g, r) {
-    for (var m = m_getChildNodeStartIndex(g), l = g.length, t, n, q, y, w; m < l; ++m) {
-      t = g[m], m_getNodeType(t) === htmljson.NODE_TYPE.TEXT_NODE && (n = n || m, q = q || t, y = m, w = t);
+    for (var m = m_getChildNodeStartIndex(g), l = g.length, t, n, p, y, w; m < l; ++m) {
+      t = g[m], m_getNodeType(t) === htmljson.NODE_TYPE.TEXT_NODE && (n = n || m, p = p || t, y = m, w = t);
     }
-    n && (core.isArray(q) && (q = q[1]), core.isArray(w) && (w = w[1]), n !== y || r ? (core.isString(q) && !r && (q = m_normalizeNewlines(q), q = m_trimLeadingChar(q, "\n"), g[n] = m_tryToFiniteNumber(q)), core.isString(w) && (w = m_normalizeNewlines(w), w = m_trimTrailingChar(w, "\n"), g[y] = m_tryToFiniteNumber(w))) : core.isString(q) && (q = m_normalizeNewlines(q), q = m_trimChar(q, "\n"), g[n] = m_tryToFiniteNumber(q)));
+    n && (core.isArray(p) && (p = p[1]), core.isArray(w) && (w = w[1]), n !== y || r ? (core.isString(p) && !r && (p = m_normalizeNewlines(p), p = m_trimLeadingChar(p, "\n"), g[n] = m_tryToFiniteNumber(p)), core.isString(w) && (w = m_normalizeNewlines(w), w = m_trimTrailingChar(w, "\n"), g[y] = m_tryToFiniteNumber(w))) : core.isString(p) && (p = m_normalizeNewlines(p), p = m_trimChar(p, "\n"), g[n] = m_tryToFiniteNumber(p)));
   }
   c = e || {};
   var u = -1 !== ["normal", !0, "aggressive"].indexOf(c.trimWhitespaces), z = "aggressive" === c.trimWhitespaces, v = !!c.removeNewlineBetweenFullWidthChars, E = !1 !== c.keepCDATASections, I = !1 !== c.keepComments, J = !0 === c.keepEmptyConditionalComment, B = c.instructionAttrPrefix || htmljson.DEFINE.INSTRUCTION_ATTR_PREFIX, G, C;
@@ -1674,12 +1671,12 @@ function m_createVNodeFromHTMLJson(a, b) {
         if (m_isAttributes(r)) {
           m = n - 1;
           t = 0;
-          var q, y = m_parseTagName(g[m]), w = y[1], H = y[2];
+          var p, y = m_parseTagName(g[m]), w = y[1], H = y[2];
           y = y[0];
           for (A in r) {
             var F = A;
             var D = r[A];
-            if (q = m_isInstructionAttr(B, A)) {
+            if (p = m_isInstructionAttr(B, A)) {
               var A = A.substr(B.length);
               "className" === A && (A = "class");
               if (b) {
@@ -1694,7 +1691,7 @@ function m_createVNodeFromHTMLJson(a, b) {
                       } else if ("class" === A) {
                         F = D.split(" ");
                         for (D = F.length; D;) {
-                          q = F[--D], -1 === (" " + H + " ").indexOf(" " + q + " ") && (H = (H ? " " : "") + q);
+                          p = F[--D], -1 === (" " + H + " ").indexOf(" " + p + " ") && (H = (H ? " " : "") + p);
                         }
                         continue;
                       }
@@ -1715,7 +1712,7 @@ function m_createVNodeFromHTMLJson(a, b) {
           g[m] = m_createTagName(y, w, H);
           0 === t && g.splice(n, 1);
         }
-        m_SPECIAL_LAYOUT_ELEMENTS[l] && z ? k(g, !1) : m_FAMILY_OF_PRE_ELEMENT[l] ? (k(g, !0), z && p(g), C = g) : m_TRIM_NEWLINES_ELEMENTS[l] ? x(C = g) : !htmlparser.DEFINE.USE_TRADITIONAL_TAGS || "xmp" !== l && "plaintext" !== l || x(g, !0);
+        m_SPECIAL_LAYOUT_ELEMENTS[l] && z ? k(g, !1) : m_FAMILY_OF_PRE_ELEMENT[l] ? (k(g, !0), z && q(g), C = g) : m_TRIM_NEWLINES_ELEMENTS[l] ? x(C = g) : !htmlparser.DEFINE.USE_TRADITIONAL_TAGS || "xmp" !== l && "plaintext" !== l || x(g, !0);
         break;
       default:
         htmljson.DEFINE.DEBUG && d && d("Not html.json! [" + g + "]");
@@ -1748,12 +1745,12 @@ function normalizeTextNodes(a) {
     c = "";
   }
   var c = "", d, e, f;
-  htmljson.Traverser.traverseAllDescendantNodes(a, function(h, k, p, x) {
+  htmljson.Traverser.traverseAllDescendantNodes(a, function(h, k, q, x) {
     if (c && d !== x) {
       return b(), htmljson.Traverser.VISITOR_OPTION.INSERTED_BEFORER;
     }
     if (m_getNodeType(h) === htmljson.NODE_TYPE.TEXT_NODE) {
-      return c = m_isStringOrNumber(h) ? c + h : c + h[1], k.splice(p, 1), d = x, e = k, f = p, htmljson.Traverser.VISITOR_OPTION.REMOVED;
+      return c = m_isStringOrNumber(h) ? c + h : c + h[1], k.splice(q, 1), d = x, e = k, f = q, htmljson.Traverser.VISITOR_OPTION.REMOVED;
     }
     if (c) {
       return b(), htmljson.Traverser.VISITOR_OPTION.INSERTED_BEFORER;
@@ -1779,24 +1776,24 @@ json2json.main.ELEMENT_END_TAG = htmljson.NODE_TYPE.ELEMENT_END_TAG;
 json2json.gulp = {};
 json2json.main.gulp = function(a, b, c, d, e) {
   const f = require("plugin-error"), h = require("through2"), k = e && e.prettify;
-  return h.obj(function(p, x, u) {
-    if (p.isNull()) {
+  return h.obj(function(q, x, u) {
+    if (q.isNull()) {
       return u();
     }
-    if (p.isStream()) {
+    if (q.isStream()) {
       return this.emit("error", new f("json2json", "Streaming not supported")), u();
     }
-    if (".json" === p.extname) {
+    if (".json" === q.extname) {
       try {
-        const z = JSON.parse(p.contents.toString(x));
+        const z = JSON.parse(q.contents.toString(x));
         json2json.main(z, a, b, c, d, e);
         const v = JSON.stringify(z, null, k ? "    " : "");
-        p.contents = Buffer.from(v);
+        q.contents = Buffer.from(v);
       } catch (z) {
         this.emit("error", new f("json2json", z));
       }
     }
-    u(null, p);
+    u(null, q);
   });
 };
 

@@ -1,14 +1,14 @@
 var aa = {xml:!0, svg:!0, math:!0}, ba = {async:!0, autofocus:!0, checked:!0, compact:!0, declare:!0, defer:!0, disabled:!0, draggable:!0, hidden:!0, ismap:!0, loop:!0, multiple:!0, nohref:!0, noresize:!0, noshade:!0, novalidate:!0, nowrap:!0, readonly:!0, required:!0, reversed:!0, scoped:!0, selected:!0}, ea = {area:!0, base:!0, col:!0, embed:!0, br:!0, hr:!0, img:!0, input:!0, link:!0, meta:!0, source:!0, track:!0, wbr:!0}, fa = {script:!0, style:!0, textarea:!0, title:!0}, ha = {textarea:!0, title:!0}, 
-v = {caption:{article:!0, section:!0, nav:!0, aside:!0, h1:!0, h2:!0, h3:!0, h4:!0, h5:!0, h6:!0, header:!0, footer:!0, address:!0, p:!0, hr:!0, pre:!0, blockquote:!0, ol:!0, ul:!0, dl:!0, figure:!0, div:!0, a:!0, em:!0, strong:!0, small:!0, s:!0, cite:!0, q:!0, dfn:!0, abbr:!0, data:!0, time:!0, code:!0, "var":!0, samp:!0, kbd:!0, sub:!0, sup:!0, i:!0, b:!0, u:!0, mark:!0, ruby:!0, bdi:!0, bdo:!0, span:!0, br:!0, wbr:!0, ins:!0, del:!0, picture:!0, img:!0, iframe:!0, embed:!0, object:!0, video:!0, 
+u = {caption:{article:!0, section:!0, nav:!0, aside:!0, h1:!0, h2:!0, h3:!0, h4:!0, h5:!0, h6:!0, header:!0, footer:!0, address:!0, p:!0, hr:!0, pre:!0, blockquote:!0, ol:!0, ul:!0, dl:!0, figure:!0, div:!0, a:!0, em:!0, strong:!0, small:!0, s:!0, cite:!0, q:!0, dfn:!0, abbr:!0, data:!0, time:!0, code:!0, "var":!0, samp:!0, kbd:!0, sub:!0, sup:!0, i:!0, b:!0, u:!0, mark:!0, ruby:!0, bdi:!0, bdo:!0, span:!0, br:!0, wbr:!0, ins:!0, del:!0, picture:!0, img:!0, iframe:!0, embed:!0, object:!0, video:!0, 
 audio:!0, map:!0, area:!0, math:!0, svg:!0, form:!0, label:!0, input:!0, button:!0, select:!0, datalist:!0, textarea:!0, output:!0, progress:!0, meter:!0, fieldset:!0, details:!0, dialog:!0, script:!0, noscript:!0, template:!0, canvas:!0}, dd:{article:!0, section:!0, nav:!0, aside:!0, h1:!0, h2:!0, h3:!0, h4:!0, h5:!0, h6:!0, header:!0, footer:!0, address:!0, p:!0, hr:!0, pre:!0, blockquote:!0, ol:!0, ul:!0, dl:!0, figure:!0, div:!0, a:!0, em:!0, strong:!0, small:!0, s:!0, cite:!0, q:!0, dfn:!0, 
 abbr:!0, data:!0, time:!0, code:!0, "var":!0, samp:!0, kbd:!0, sub:!0, sup:!0, i:!0, b:!0, u:!0, mark:!0, ruby:!0, bdi:!0, bdo:!0, span:!0, br:!0, wbr:!0, ins:!0, del:!0, picture:!0, img:!0, iframe:!0, embed:!0, object:!0, video:!0, audio:!0, map:!0, area:!0, math:!0, svg:!0, table:!0, form:!0, label:!0, input:!0, button:!0, select:!0, datalist:!0, textarea:!0, output:!0, progress:!0, meter:!0, fieldset:!0, details:!0, dialog:!0, script:!0, noscript:!0, template:!0, canvas:!0}, dt:{address:!0, p:!0, 
 hr:!0, pre:!0, blockquote:!0, ol:!0, ul:!0, dl:!0, figure:!0, div:!0, a:!0, em:!0, strong:!0, small:!0, s:!0, cite:!0, q:!0, dfn:!0, abbr:!0, data:!0, time:!0, code:!0, "var":!0, samp:!0, kbd:!0, sub:!0, sup:!0, i:!0, b:!0, u:!0, mark:!0, ruby:!0, bdi:!0, bdo:!0, span:!0, br:!0, wbr:!0, ins:!0, del:!0, picture:!0, img:!0, iframe:!0, embed:!0, object:!0, video:!0, audio:!0, map:!0, area:!0, math:!0, svg:!0, table:!0, form:!0, label:!0, input:!0, button:!0, select:!0, datalist:!0, textarea:!0, output:!0, 
 progress:!0, meter:!0, fieldset:!0, details:!0, dialog:!0, script:!0, noscript:!0, template:!0, canvas:!0}, p:{a:!0, em:!0, strong:!0, small:!0, s:!0, cite:!0, q:!0, dfn:!0, abbr:!0, data:!0, time:!0, code:!0, "var":!0, samp:!0, kbd:!0, sub:!0, sup:!0, i:!0, b:!0, u:!0, mark:!0, ruby:!0, bdi:!0, bdo:!0, span:!0, br:!0, wbr:!0, ins:!0, del:!0, picture:!0, img:!0, iframe:!0, embed:!0, object:!0, video:!0, audio:!0, map:!0, area:!0, math:!0, svg:!0, label:!0, input:!0, button:!0, select:!0, datalist:!0, 
 textarea:!0, output:!0, progress:!0, meter:!0, script:!0, noscript:!0, template:!0, canvas:!0}, html:{head:!0, body:!0}, head:{title:!0, base:!0, link:!0, meta:!0, style:!0, script:!0, noscript:!0, template:!0}, colgroup:{col:!0}, optgroup:{option:!0}, option:{}, tbody:{tr:!0}, tr:{th:!0, td:!0}};
-v.li = v.td = v.dd;
-v.th = v.dt;
-v.rp = v.rt = v.p;
-v.tfoot = v.thead = v.tbody;
+u.li = u.td = u.dd;
+u.th = u.dt;
+u.rp = u.rt = u.p;
+u.tfoot = u.thead = u.tbody;
 function x(a) {
   return a.split("&lt;").join("&amp;lt;").split("&gt;").join("&amp;gt;").split("<").join("&lt;").split(">").join("&gt;");
 }
@@ -36,7 +36,7 @@ function K(a, c) {
   return d;
 }
 ;function L(a, c, d) {
-  var f = a, b = O(f), e = 0, g = c(a, null, -1, e / 3), k = -1, l = [k, a, b];
+  var f = a, b = O(f), e = 0, g = c(a, null, -1, e / 3), k = -1, m = [a, b, k];
   if (Infinity !== g && -Infinity !== g) {
     if (0 < f.length - b) {
       for (;;) {
@@ -54,11 +54,8 @@ function K(a, c) {
             continue;
           } else {
             if (1 <= g && (k += g), O(n) < n.length) {
-              l[e] = k;
+              m.splice(e + 2, 1, k, f = n, b = O(n), k = -1);
               e += 3;
-              l[e] = k = -1;
-              l[e + 1] = f = n;
-              l[e + 2] = b = O(n);
               continue;
             } else if (!d) {
               continue;
@@ -68,11 +65,11 @@ function K(a, c) {
           if (0 === e) {
             break;
           }
-          l.length = e;
+          m.splice(e, 3);
           e -= 3;
-          k = l[e];
-          f = l[e + 1];
-          b = l[e + 2];
+          f = m[e];
+          b = m[e + 1];
+          k = m[e + 2];
           if (!d) {
             continue;
           }
@@ -173,11 +170,11 @@ function sa(a, c, d) {
     for (c = [f, e = c, g = d]; 0 <= a;) {
       var k = f.shift();
       if (null != k) {
-        var l = e[k];
-        b = I(l);
+        var m = e[k];
+        b = I(m);
         k = g[k] = b ? [] : {};
-        b = b ? J(l, k) : K(l, k);
-        b.length && (a += 3, c.push(f = b, e = l, g = k));
+        b = b ? J(m, k) : K(m, k);
+        b.length && (a += 3, c.push(f = b, e = m, g = k));
       } else {
         c.length = a, a -= 3, f = c[a], e = c[a + 1], g = c[a + 2];
       }
@@ -246,8 +243,8 @@ function ya(a) {
   for (f in a) {
     var b = a[f];
     "0px" === b && (b = 0);
-    for (var e = ++d, g, k = [], l = f.split(""), n = l.length; n;) {
-      g = l[--n], "A" <= g && "Z" >= g && (g = "-" + g.toLowerCase()), k[n] = g;
+    for (var e = ++d, g, k = [], m = f.split(""), n = m.length; n;) {
+      g = m[--n], "A" <= g && "Z" >= g && (g = "-" + g.toLowerCase()), k[n] = g;
     }
     g = k.join("");
     c[e] = g + ":" + b;
@@ -257,14 +254,14 @@ function ya(a) {
 function wa(a) {
   var c, d;
   L(a, function(f, b, e, g) {
-    function k(p, y, h) {
+    function k(t, y, h) {
       if (c) {
         g < d.length && (d.length = g);
-        var m = d[d.length - 1];
-        W <= V(m) ? (m.v = m.v || [], m.v.push([p, y, h]), p = null) : p = new P(m, m.h && m.h.length, p, y);
-        O(f) < f.length && (d[g] = p);
+        var l = d[d.length - 1];
+        W <= V(l) ? (l.v = l.v || [], l.v.push([t, y, h]), t = null) : t = new P(l, l.h && l.h.length, t, y);
+        O(f) < f.length && (d[g] = t);
       } else {
-        c = new P(!0, 0, p, y), d = [c];
+        c = new P(!0, 0, t, y), d = [c];
       }
     }
     if (B(f) || f === +f) {
@@ -272,7 +269,7 @@ function wa(a) {
     } else {
       b = f[0];
       e = f[1];
-      var l = 1, n = b, G;
+      var m = 1, n = b, G;
       switch(b) {
         case 9:
         case 13:
@@ -293,18 +290,18 @@ function wa(a) {
           k(b);
           break;
         case 7:
-          l = [];
+          m = [];
           n = 2;
           for (G = f.length; n < G; ++n) {
-            l[n - 2] = f[n];
+            m[n - 2] = f[n];
           }
-          k(b, e, G - 2 ? l : null);
+          k(b, e, G - 2 ? m : null);
           break;
         case 1:
         case 17:
-          n = e, l = 2;
+          n = e, m = 2;
         default:
-          B(n) && k(1 === l ? 1 : b, n, f[l]);
+          B(n) && k(1 === m ? 1 : b, n, f[m]);
       }
     }
     return Infinity;
@@ -316,8 +313,8 @@ function wa(a) {
   var e = [], g = -1;
   za({h:function(k) {
     e[++g] = k;
-  }}, function(k, l) {
-    L(a, k, l);
+  }}, function(k, m) {
+    L(a, k, m);
   }, c, d, f, b);
   return e.join("");
 }
@@ -327,120 +324,115 @@ function za(a, c, d, f, b, e) {
     y && (h = "</" + y + ">", y = "");
     return h;
   }
-  function k(h, m, z) {
-    var u = h.match('"'), A = h.match("'"), q = m ? "'" : '"';
-    u && A ? h = m ? q + h.split("'").join("\\'") + q : q + h.split('"').join('\\"') + q : u ? h = "'" + h + "'" : A ? h = m ? q + h.split("'").join("\\'") + q : q + h + q : z || h.match(/[^0-9a-z\.\-]/g) || 72 < h.length ? h = q + h + q : "" === h && (h = q + q);
+  function k(h, l, z) {
+    var w = h.match('"'), A = h.match("'"), p = l ? "'" : '"';
+    w && A ? h = l ? p + h.split("'").join("\\'") + p : p + h.split('"').join('\\"') + p : w ? h = "'" + h + "'" : A ? h = l ? p + h.split("'").join("\\'") + p : p + h + p : z || h.match(/[^0-9a-z\.\-]/g) || 72 < h.length ? h = p + h + p : "" === h && (h = p + p);
     return h;
   }
   e = e || {};
-  var l = !0 === e.useQuoteAlways, n = !0 === e.useSingleQuote, G = e.instructionAttrPrefix || ":", p = [!1, null, !1, !1, !1, !1], y;
-  c(function(h, m, z, u, A, q) {
+  var m = !0 === e.useQuoteAlways, n = !0 === e.useSingleQuote, G = e.instructionAttrPrefix || ":", t = [!1, null, !1, !1, !1, !1], y;
+  c(function(h, l, z, w, A, p) {
     function M(ca) {
-      r[++t] = g() + (N ? ca : x("" + ca));
+      q[++r] = g() + (N ? ca : x("" + ca));
     }
-    var r = [], t = -1;
-    A = p[6 * u];
-    var S = p[6 * u + 1], T = p[6 * u + 2], N = p[6 * u + 3], U = !1, H = !1;
+    var q = [], r = -1;
+    A = t[6 * w];
+    var S = t[6 * w + 1], T = t[6 * w + 2], N = t[6 * w + 3], U = !1, H = !1;
     I(h) && (U = O(h) < h.length);
     S = f ? va(h, S, f) : null;
-    var w = h[0], D = h[1], da = 1, C;
+    var v = h[0], D = h[1], da = 1, C;
     switch(Y(h)) {
       case 9:
-        r[++t] = D;
+        q[++r] = D;
         break;
       case 3:
         I(h) || (D = h);
         M(D);
         break;
       case 4:
-        r[++t] = "<![CDATA[" + x("" + D) + "]]\x3e";
+        q[++r] = "<![CDATA[" + x("" + D) + "]]\x3e";
         break;
       case 8:
-        r[++t] = "\x3c!--" + x("" + D) + "--\x3e";
+        q[++r] = "\x3c!--" + x("" + D) + "--\x3e";
         break;
       case 13:
-        r[++t] = g() + "\x3c!--[" + D + "]>";
+        q[++r] = g() + "\x3c!--[" + D + "]>";
         break;
       case 16:
-        r[++t] = g() + "\x3c!--{" + D + "};";
+        q[++r] = g() + "\x3c!--{" + D + "};";
         break;
       case 14:
-        r[++t] = g() + "\x3c!--[" + D + "]>\x3c!--\x3e";
+        q[++r] = g() + "\x3c!--[" + D + "]>\x3c!--\x3e";
         break;
       case 15:
-        r[++t] = g() + "\x3c!--<![endif]--\x3e";
+        q[++r] = g() + "\x3c!--<![endif]--\x3e";
         break;
       case 7:
         if (d) {
-          var F = sa(d, h, q);
-          if (q = I(F)) {
-            return ta(m, z, F), -1;
+          var F = sa(d, h, p);
+          if (p = I(F)) {
+            return ta(l, z, F), -1;
           }
           (B(F) || F === +F) && "" !== F && M(F);
         }
         break;
       case 18:
-        r[++t] = "</" + D + ">";
+        q[++r] = "</" + D + ">";
         break;
       case 17:
         F = !0;
       case 1:
-        w === +w && (w = D, da = 2);
-        w = Q(w);
-        m = w[1];
-        z = w[2];
-        w = w[0];
+        v === +v && (v = D, da = 2);
+        v = Q(v);
+        l = v[1];
+        z = v[2];
+        v = v[0];
         h = h[da];
-        "p" !== y || ra[w] ? y = "" : r[++t] = g();
-        H = (A = A || !!aa[w]) || 0 < w.indexOf(":");
-        T = T || H || !!pa[w];
-        N = N || fa[w] && !ha[w];
-        r[++t] = "<" + w;
-        m && (r[++t] = " id=" + k(m, n, H || l));
-        z && (r[++t] = " class=" + k(z, n, H || l));
+        "p" !== y || ra[v] ? y = "" : q[++r] = g();
+        H = (A = A || !!aa[v]) || 0 < v.indexOf(":");
+        T = T || H || !!pa[v];
+        N = N || fa[v] && !ha[v];
+        q[++r] = "<" + v;
+        l && (q[++r] = " id=" + k(l, n, H || m));
+        z && (q[++r] = " class=" + k(z, n, H || m));
         if (!I(h) && E(h)) {
           for (C in h) {
-            if (m = h[C], (z = 0 === C.indexOf(G)) && (C = C.substr(G.length)), "className" === C && (C = "class"), z && d && (m = ua(d, C, m, b, q)), null != m && (z = ba[C], !z || !1 !== m)) {
-              if (r[++t] = " " + C, !z && !0 !== m) {
-                if ("style" === C && E(m)) {
-                  if (m = x(ya(m)), !m) {
+            if (l = h[C], (z = 0 === C.indexOf(G)) && (C = C.substr(G.length)), "className" === C && (C = "class"), z && d && (l = ua(d, C, l, b, p)), null != l && (z = ba[C], !z || !1 !== l)) {
+              if (q[++r] = " " + C, !z && !0 !== l) {
+                if ("style" === C && E(l)) {
+                  if (l = x(ya(l)), !l) {
                     continue;
                   }
                 } else {
-                  m = x("" + m);
+                  l = x("" + l);
                 }
-                r[++t] = "=" + k(m, n, H || l);
+                q[++r] = "=" + k(l, n, H || m);
               }
             }
           }
         }
-        !H || U || F ? r[++t] = ">" : r[++t] = " />";
+        !H || U || F ? q[++r] = ">" : q[++r] = " />";
     }
-    p[6 * u + 6] = A;
-    p[6 * u + 7] = S;
-    p[6 * u + 8] = T;
-    p[6 * u + 9] = N;
-    p[6 * u + 10] = U;
-    p[6 * u + 11] = H;
-    -1 !== t && a.h(r.join(""));
-  }, function(h, m, z, u) {
-    var A = [], q = -1, M = p[6 * u + 8], r = p[6 * u + 10], t = p[6 * u + 11];
-    6 * u + 6 < p.length && (p.length = 6 * u + 6);
+    t.splice(6 * w + 6, 6, A, S, T, N, U, H);
+    -1 !== r && a.h(q.join(""));
+  }, function(h, l, z, w) {
+    var A = [], p = -1, M = t[6 * w + 8], q = t[6 * w + 10], r = t[6 * w + 11];
+    6 * w + 6 < t.length && t.splice(6 * w + 6, 6);
     switch(Y(h)) {
       case 13:
-        A[++q] = g() + "<![endif]--\x3e";
+        A[++p] = g() + "<![endif]--\x3e";
         break;
       case 16:
-        A[++q] = g() + "--\x3e";
+        A[++p] = g() + "--\x3e";
         break;
       case 17:
         y = "";
         break;
       case 1:
-        h = xa(h), !r && (t || ea[h] && !oa[h]) ? y = "" : t && !r || !(M || !na[h] || "p" === h && z === m.length - 1 && qa[xa(m)]) ? y = h : (A[++q] = "</" + h + ">", y = "");
+        h = xa(h), !q && (r || ea[h] && !oa[h]) ? y = "" : r && !q || !(M || !na[h] || "p" === h && z === l.length - 1 && qa[xa(l)]) ? y = h : (A[++p] = "</" + h + ">", y = "");
     }
-    -1 !== q && a.h(A.join(""));
-    0 === u && (a = null);
+    -1 !== p && a.h(A.join(""));
+    0 === w && (a = null);
   });
   c = null;
 }
@@ -467,14 +459,14 @@ Z.gulp = function(a, c, d, f) {
     if (e.isStream()) {
       return this.emit("error", new b("json2html", "Streaming not supported")), k();
     }
-    const l = "." + e.stem.split(".").pop();
-    if (".json" === e.extname && [".html", ".htm", ".xhtml", ".php"].indexOf(l)) {
+    const m = "." + e.stem.split(".").pop();
+    if (".json" === e.extname && [".html", ".htm", ".xhtml", ".php"].indexOf(m)) {
       try {
         const n = JSON.parse(e.contents.toString(g));
         if (I(n)) {
           const G = Z(n, a, c, d, f);
-          e.stem = e.stem.substr(0, e.stem.length - l.length);
-          e.extname = l;
+          e.stem = e.stem.substr(0, e.stem.length - m.length);
+          e.extname = m;
           e.contents = Buffer.from(G);
         }
       } catch (n) {

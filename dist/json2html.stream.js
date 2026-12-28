@@ -26,14 +26,14 @@
     return c;
   }
   function ja(a, b, c) {
-    var g = a, d = O(g), e = 0, f = b(a, null, -1, e / 3), h = -1, l = [h, a, d];
+    var g = a, d = O(g), e = 0, f = b(a, null, -1, e / 3), h = -1, m = [a, d, h];
     if (G !== f && -G !== f) {
       if (0 < g.length - d) {
         for (;;) {
           ++h;
-          var m = g[h + d];
-          if (null != m) {
-            f = b(m, g, h + d, e / 3 + 1);
+          var l = g[h + d];
+          if (null != l) {
+            f = b(l, g, h + d, e / 3 + 1);
             if (G === f) {
               return;
             }
@@ -42,12 +42,9 @@
             } else if (-1 >= f) {
               h += f;
               continue;
-            } else if (1 <= f && (h += f), O(m) < m.length) {
-              l[e] = h;
+            } else if (1 <= f && (h += f), O(l) < l.length) {
+              m.splice(e + 2, 1, h, g = l, d = O(l), h = -1);
               e += 3;
-              l[e] = h = -1;
-              l[e + 1] = g = m;
-              l[e + 2] = d = O(m);
               continue;
             } else if (!c) {
               continue;
@@ -56,17 +53,17 @@
             if (0 === e) {
               break;
             }
-            l.length = e;
+            m.splice(e, 3);
             e -= 3;
-            h = l[e];
-            g = l[e + 1];
-            d = l[e + 2];
+            g = m[e];
+            d = m[e + 1];
+            h = m[e + 2];
             if (!c) {
               continue;
             }
-            m = g[h + d];
+            l = g[h + d];
           }
-          f = c(m, g, h + d, e / 3 + 1);
+          f = c(l, g, h + d, e / 3 + 1);
           if (G === f) {
             return;
           }
@@ -136,11 +133,11 @@
       for (b = [g, e = b, f = c]; 0 <= a;) {
         var h = g.shift();
         if (null != h) {
-          var l = e[h];
-          d = A(l);
+          var m = e[h];
+          d = A(m);
           h = f[h] = d ? [] : {};
-          d = d ? ha(l, h) : ia(l, h);
-          d.length && (a += 3, b.push(g = d, e = l, f = h));
+          d = d ? ha(m, h) : ia(m, h);
+          d.length && (a += 3, b.push(g = d, e = m, f = h));
         } else {
           b.length = a, a -= 3, g = b[a], e = b[a + 1], f = b[a + 2];
         }
@@ -205,8 +202,8 @@
     for (g in a) {
       var d = a[g];
       "0px" === d && (d = 0);
-      for (var e = ++c, f, h = [], l = g.split(""), m = l.length; m;) {
-        f = l[--m], "A" <= f && "Z" >= f && (f = "-" + f.toLowerCase()), h[m] = f;
+      for (var e = ++c, f, h = [], m = g.split(""), l = m.length; l;) {
+        f = m[--l], "A" <= f && "Z" >= f && (f = "-" + f.toLowerCase()), h[l] = f;
       }
       f = h.join("");
       b[e] = f + ":" + d;
@@ -216,14 +213,14 @@
   function Ba(a) {
     var b, c;
     ja(a, function(g, d, e, f) {
-      function h(n, t, k) {
+      function h(p, t, k) {
         if (b) {
           f < c.length && (c.length = f);
           var u = c[c.length - 1];
-          da <= ka(u) ? (u.F = u.F || [], u.F.push([n, t, k]), n = null) : n = new P(u, u.h && u.h.length, n, t, k);
-          O(g) < g.length && (c[f] = n);
+          da <= ka(u) ? (u.F = u.F || [], u.F.push([p, t, k]), p = null) : p = new P(u, u.h && u.h.length, p, t, k);
+          O(g) < g.length && (c[f] = p);
         } else {
-          b = new P(!0, 0, n, t, k), c = [b];
+          b = new P(!0, 0, p, t, k), c = [b];
         }
       }
       if (C(g) || E(g)) {
@@ -231,7 +228,7 @@
       } else {
         d = g[0];
         e = g[1];
-        var l = 1, m = d, p;
+        var m = 1, l = d, n;
         switch(d) {
           case 9:
           case 13:
@@ -252,18 +249,18 @@
             h(d);
             break;
           case 7:
-            l = [];
-            m = 2;
-            for (p = g.length; m < p; ++m) {
-              l[m - 2] = g[m];
+            m = [];
+            l = 2;
+            for (n = g.length; l < n; ++l) {
+              m[l - 2] = g[l];
             }
-            h(d, e, p - 2 ? l : null);
+            h(d, e, n - 2 ? m : null);
             break;
           case 1:
           case 17:
-            m = e, l = 2;
+            l = e, m = 2;
           default:
-            C(m) && h(1 === l ? 1 : d, m, g[l]);
+            C(l) && h(1 === m ? 1 : d, l, g[m]);
         }
       }
       return G;
@@ -277,24 +274,24 @@
       return k;
     }
     function h(k, u, y) {
-      var q = k.match('"'), D = k.match("'"), v = u ? "'" : '"';
-      q && D ? k = u ? v + k.split("'").join("\\'") + v : v + k.split('"').join('\\"') + v : q ? k = "'" + k + "'" : D ? k = u ? v + k.split("'").join("\\'") + v : v + k + v : y || k.match(/[^0-9a-z\.\-]/g) || 72 < k.length ? k = v + k + v : "" === k && (k = v + v);
+      var r = k.match('"'), D = k.match("'"), v = u ? "'" : '"';
+      r && D ? k = u ? v + k.split("'").join("\\'") + v : v + k.split('"').join('\\"') + v : r ? k = "'" + k + "'" : D ? k = u ? v + k.split("'").join("\\'") + v : v + k + v : y || k.match(/[^0-9a-z\.\-]/g) || 72 < k.length ? k = v + k + v : "" === k && (k = v + v);
       return k;
     }
     e = e || {};
-    var l = !0 === e.useQuoteAlways, m = !0 === e.useSingleQuote, p = e.instructionAttrPrefix || ":", n = [!1, null, !1, !1, !1, !1], t;
-    b(function(k, u, y, q, D, v) {
+    var m = !0 === e.useQuoteAlways, l = !0 === e.useSingleQuote, n = e.instructionAttrPrefix || ":", p = [!1, null, !1, !1, !1, !1], t;
+    b(function(k, u, y, r, D, v) {
       function U(oa) {
         w[++x] = f() + (V ? oa : Q("" + oa));
       }
       var w = [], x = -1;
-      u = n[6 * q];
-      var r = n[6 * q + 1];
-      y = n[6 * q + 2];
-      var V = n[6 * q + 3], ea = !1, K = !1;
+      u = p[6 * r];
+      var q = p[6 * r + 1];
+      y = p[6 * r + 2];
+      var V = p[6 * r + 3], ea = !1, K = !1;
       A(k) && (ea = D);
-      D = g ? Aa(k, r, g) : null;
-      r = k[0];
+      D = g ? Aa(k, q, g) : null;
+      q = k[0];
       var B = k[1], L = 1, F;
       switch(T(k)) {
         case 9:
@@ -337,52 +334,47 @@
         case 17:
           I = !0;
         case 1:
-          E(r) && (r = B, L = 2);
-          r = ba(r);
-          B = r[1];
-          var pa = r[2];
-          r = r[0];
+          E(q) && (q = B, L = 2);
+          q = ba(q);
+          B = q[1];
+          var pa = q[2];
+          q = q[0];
           k = k[L];
-          "p" !== t || Ea[r] ? t = "" : w[++x] = f();
-          K = (u = u || !!Fa[r]) || 0 < r.indexOf(":");
-          y = y || K || !!Ga[r];
-          V = V || Ha[r] && !Ia[r];
-          w[++x] = "<" + r;
-          B && (w[++x] = " id=" + h(B, m, K || l));
-          pa && (w[++x] = " class=" + h(pa, m, K || l));
+          "p" !== t || Ea[q] ? t = "" : w[++x] = f();
+          K = (u = u || !!Fa[q]) || 0 < q.indexOf(":");
+          y = y || K || !!Ga[q];
+          V = V || Ha[q] && !Ia[q];
+          w[++x] = "<" + q;
+          B && (w[++x] = " id=" + h(B, l, K || m));
+          pa && (w[++x] = " class=" + h(pa, l, K || m));
           if (!A(k) && M(k)) {
             for (F in k) {
-              r = k[F];
-              (L = 0 === F.indexOf(p)) && (F = F.substr(p.length));
+              q = k[F];
+              (L = 0 === F.indexOf(n)) && (F = F.substr(n.length));
               "className" === F && (F = "class");
-              if (L && c && (r = ma(c, F, r, d, v), v && v.stopped)) {
+              if (L && c && (q = ma(c, F, q, d, v), v && v.stopped)) {
                 return;
               }
-              if (null != r && (L = Ja[F], !L || !1 !== r) && (w[++x] = " " + F, !L && !0 !== r)) {
-                if ("style" === F && M(r)) {
-                  if (r = Q(Ca(r)), !r) {
+              if (null != q && (L = Ja[F], !L || !1 !== q) && (w[++x] = " " + F, !L && !0 !== q)) {
+                if ("style" === F && M(q)) {
+                  if (q = Q(Ca(q)), !q) {
                     continue;
                   }
                 } else {
-                  r = Q("" + r);
+                  q = Q("" + q);
                 }
-                w[++x] = "=" + h(r, m, K || l);
+                w[++x] = "=" + h(q, l, K || m);
               }
             }
           }
           !K || ea || I ? w[++x] = ">" : w[++x] = " />";
       }
-      n[6 * q + 6] = u;
-      n[6 * q + 7] = D;
-      n[6 * q + 8] = y;
-      n[6 * q + 9] = V;
-      n[6 * q + 10] = ea;
-      n[6 * q + 11] = K;
+      p.splice(6 * r + 6, 6, u, D, y, V, ea, K);
       -1 !== x && fa(a, w.join(""));
-    }, function(k, u, y, q, D) {
+    }, function(k, u, y, r, D) {
       y = [];
-      var v = -1, U = n[6 * q + 8], w = n[6 * q + 10], x = n[6 * q + 11];
-      6 * q + 6 < n.length && (n.length = 6 * q + 6);
+      var v = -1, U = p[6 * r + 8], w = p[6 * r + 10], x = p[6 * r + 11];
+      6 * r + 6 < p.length && p.splice(6 * r + 6, 6);
       switch(T(k)) {
         case 13:
           y[++v] = f() + "<![endif]--\x3e";
@@ -397,7 +389,7 @@
           k = na(k), !w && (x || Ka[k] && !La[k]) ? t = "" : x && !w || !(U || !Ma[k] || "p" === k && D && Na[na(u)]) ? t = k : (y[++v] = "</" + k + ">", t = "");
       }
       -1 !== v && fa(a, y.join(""));
-      0 === q && (a = null);
+      0 === r && (a = null);
     });
     b = null;
   }
@@ -508,39 +500,39 @@
     function c(h) {
       d.S = h;
     }
-    function g(h, l) {
-      function m(t, k) {
+    function g(h, m) {
+      function l(t, k) {
         const u = d.$;
-        var y = d.W, q = u.length - 1;
-        -1 === q && 9 !== t[0] && 11 !== t[0] && (u.push([[11], -1]), q = 0, d.Z = !0);
-        const D = u[q] || [null, -1];
-        q = d.ga(t, D[0], D[1] + 1, q + 1, k, l, y);
-        (y = y.stopped) ? -1 !== q && (d.X.push(a, b), k || (d.H = !0)) : (d.K.length = 0, d.M = null, ++D[1], k ? (u.push([t, -1]), d.R = e = 36) : e = d.Y(l, t));
+        var y = d.W, r = u.length - 1;
+        -1 === r && 9 !== t[0] && 11 !== t[0] && (u.push([[11], -1]), r = 0, d.Z = !0);
+        const D = u[r] || [null, -1];
+        r = d.ga(t, D[0], D[1] + 1, r + 1, k, m, y);
+        (y = y.stopped) ? -1 !== r && (d.X.push(a, b), k || (d.H = !0)) : (d.K.length = 0, d.M = null, ++D[1], k ? (u.push([t, -1]), d.R = e = 36) : e = d.Y(m, t));
         return y;
       }
-      const p = d.S, n = d.D;
-      switch(p) {
+      const n = d.S, p = d.D;
+      switch(n) {
         case 11:
-          return m([p], h);
+          return l([n], h);
         case 17:
         case 1:
           if (d.M) {
-            return m([p, n, d.M], h);
+            return l([n, p, d.M], h);
           }
         case 9:
         case 13:
         case 16:
-          return m([p, n], h);
+          return l([n, p], h);
         case 3:
         case 4:
         case 8:
         case 14:
         case 18:
-          return m([p, n], !1);
+          return l([n, p], !1);
         case 15:
-          return m([p], !1);
+          return l([n], !1);
         case 7:
-          return m([p].concat(d.K), !1);
+          return l([n].concat(d.K), !1);
       }
       return !1;
     }
@@ -800,28 +792,28 @@
   function z(a, b, c, g) {
     const d = Pa(c);
     Da(d, function(e, f) {
-      var h, l, m;
-      d.I.ga = function(p, n, t, k, u, y, q) {
+      var h, m, l;
+      d.I.ga = function(n, p, t, k, u, y, r) {
         if (h) {
-          if (sa(h, l, m, q, e, f)) {
+          if (sa(h, m, l, r, e, f)) {
             return;
           }
           h = null;
         }
-        p = e(p, n, t, k, u, q);
-        k = A(p);
-        if (!q.stopped) {
+        n = e(n, p, t, k, u, r);
+        k = A(n);
+        if (!r.stopped) {
           if (k) {
-            l = t - n.length;
-            m = y;
-            if (11 === p[0]) {
-              for (t = 1, k = p.length; t < k; ++t) {
-                n.push(p[t]);
+            m = t - p.length;
+            l = y;
+            if (11 === n[0]) {
+              for (t = 1, k = n.length; t < k; ++t) {
+                p.push(n[t]);
               }
             } else {
-              n.push(p);
+              p.push(n);
             }
-            sa(n, l, y, q, e, f) && (h = n);
+            sa(p, m, y, r, e, f) && (h = p);
           }
           return -1;
         }
@@ -832,23 +824,23 @@
   }
   function sa(a, b, c, g, d, e) {
     var f;
-    ja(a, function(h, l, m, p) {
+    ja(a, function(h, m, l, n) {
       if (h !== a && !h.h) {
-        p = d(h, l, (1 === p ? b : 0) + m, p, O(h) < h.length, g);
-        var n = A(p);
+        n = d(h, m, (1 === n ? b : 0) + l, n, O(h) < h.length, g);
+        var p = A(n);
         if (g.stopped) {
           return f = !0, G;
         }
-        if (n) {
-          return 11 === p[0] ? (p.splice(0, 1, m, 1), l.splice.apply(l, p)) : l.splice(m, 1, p), -1;
+        if (p) {
+          return 11 === n[0] ? (n.splice(0, 1, l, 1), m.splice.apply(m, n)) : m.splice(l, 1, n), -1;
         }
         if (C(h) || E(h)) {
-          h = [3, h], l.splice(m, 1, h);
+          h = [3, h], m.splice(l, 1, h);
         }
         h.h = !0;
       }
-    }, function(h, l, m, p) {
-      h === a || h.left || -1 === [9, 11, 1, 17, 13, 16].indexOf(T(h)) || (e(h, l, (1 === p ? b : 0) + m, p, (1 !== p || c) && m === l.length - 1), h.left = !0);
+    }, function(h, m, l, n) {
+      h === a || h.left || -1 === [9, 11, 1, 17, 13, 16].indexOf(T(h)) || (e(h, m, (1 === n ? b : 0) + l, n, (1 !== n || c) && l === m.length - 1), h.left = !0);
     });
     return f;
   }

@@ -1,25 +1,25 @@
 function k(a, b) {
-  var f = a, c = l(f), d = 0, e = b(a, null, -1, d / 3), g = -1;
-  a = [g, a, c];
-  if (Infinity !== e && -Infinity !== e && 0 < f.length - c) {
+  var e = a, c = l(e), f = 0, d = b(a, null, -1, f / 3), g = -1;
+  a = [a, c, g];
+  if (Infinity !== d && -Infinity !== d && 0 < e.length - c) {
     for (;;) {
       ++g;
-      var h = f[g + c];
+      var h = e[g + c];
       if (null != h) {
-        e = b(h, f, g + c, d / 3 + 1);
-        if (Infinity === e) {
+        d = b(h, e, g + c, f / 3 + 1);
+        if (Infinity === d) {
           break;
         }
-        -Infinity !== e && (-1 >= e ? g += e : (1 <= e && (g += e), l(h) < h.length && (a[d] = g, d += 3, a[d] = g = -1, a[d + 1] = f = h, a[d + 2] = c = l(h))));
+        -Infinity !== d && (-1 >= d ? g += d : (1 <= d && (g += d), l(h) < h.length && (a.splice(f + 2, 1, g, e = h, c = l(h), g = -1), f += 3)));
       } else {
-        if (0 === d) {
+        if (0 === f) {
           break;
         }
-        a.length = d;
-        d -= 3;
-        g = a[d];
-        f = a[d + 1];
-        c = a[d + 2];
+        a.splice(f, 3);
+        f -= 3;
+        e = a[f];
+        c = a[f + 1];
+        g = a[f + 2];
       }
     }
   }
@@ -48,50 +48,50 @@ function q(a) {
   return a;
 }
 function l(a) {
-  var b = a[0], f = q(a);
-  return 1 === f || 17 === f ? (b = b === +b ? 2 : 1, (a = a[b]) && a.constructor === Array || !a || "object" !== typeof a ? b : b + 1) : 11 === b ? 1 : 9 === b || 13 === b || 16 === b ? 2 : Infinity;
+  var b = a[0], e = q(a);
+  return 1 === e || 17 === e ? (b = b === +b ? 2 : 1, (a = a[b]) && a.constructor === Array || !a || "object" !== typeof a ? b : b + 1) : 11 === b ? 1 : 9 === b || 13 === b || 16 === b ? 2 : Infinity;
 }
 ;function r(a, b) {
-  var f = !0;
+  var e = !0;
   k(a, function(c) {
-    var d = c[0], e = 1, g;
+    var f = c[0], d = 1, g;
     switch(q(c)) {
       case 7:
-        return f = !1, Infinity;
+        return e = !1, Infinity;
       case 1:
       case 17:
-        if (d === +d && (e = 2), c = c[e], (!c || c.constructor !== Array) && c && "object" === typeof c) {
+        if (f === +f && (d = 2), c = c[d], (!c || c.constructor !== Array) && c && "object" === typeof c) {
           for (g in c) {
             if (0 === g.indexOf(b)) {
-              return f = !1, Infinity;
+              return e = !1, Infinity;
             }
           }
         }
     }
   });
-  return f;
+  return e;
 }
 ;module.exports = {STATIC:1, DYNAMIC:2};
 module.exports.gulp = function(a, b) {
-  const f = require("plugin-error"), c = require("through2"), d = b && b.instructionAttrPrefix || ":";
-  return c.obj(function(e, g, h) {
-    if (e.isNull()) {
+  const e = require("plugin-error"), c = require("through2"), f = b && b.instructionAttrPrefix || ":";
+  return c.obj(function(d, g, h) {
+    if (d.isNull()) {
       return h();
     }
-    if (e.isStream()) {
-      return this.emit("error", new f("filter", "Streaming not supported")), h();
+    if (d.isStream()) {
+      return this.emit("error", new e("filter", "Streaming not supported")), h();
     }
-    if (".json" === e.extname) {
+    if (".json" === d.extname) {
       try {
-        const m = JSON.parse(e.contents.toString(g)), p = r(m, d);
+        const m = JSON.parse(d.contents.toString(g)), p = r(m, f);
         if (!p && a & 1 || p && a & 2) {
           return h();
         }
       } catch (m) {
-        this.emit("error", new f("filter", m));
+        this.emit("error", new e("filter", m));
       }
     }
-    h(null, e);
+    h(null, d);
   });
 };
 

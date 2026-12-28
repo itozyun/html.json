@@ -26,27 +26,27 @@ function ia(a, b, e) {
       var k = a.substr(0, r);
       a = a.substr(r);
       r = 0;
-      (z || y && !da[y]) && (k = A && !ha[y] ? k : F(k)) && b.$.push([3, I(k)]);
+      (y || z && !da[z]) && (k = A && !ha[z] ? k : F(k)) && b.$.push([3, I(k)]);
     }
   }
   function l(k) {
     b.ka && b.ka(k);
   }
   function f(k) {
-    for (var m = 0, n = a.length, q = 3, d, x; q < n && 2 !== m; ++q) {
+    for (var m = 0, n = a.length, q = 3, d, w; q < n && 2 !== m; ++q) {
       switch(d = a.charAt(q), m) {
         case 0:
           if (E[d] & 4) {
             m = 1;
-            x = q;
+            w = q;
             break;
           }
         case 1:
-          ">" === d && (m = 2, x = x || q);
+          ">" === d && (m = 2, w = w || q);
       }
     }
     if (2 === m) {
-      m = a.substring(2, x), a = a.substr(q), 0 < m.indexOf(":") || (m = m.toLowerCase()), ca[m] || u(k, m, !1);
+      m = a.substring(2, w), a = a.substr(q), 0 < m.indexOf(":") || (m = m.toLowerCase()), ca[m] || u(k, m, !1);
     } else {
       return l(a), !0;
     }
@@ -65,9 +65,9 @@ function ia(a, b, e) {
     } else {
       ja(b, m, !1, !0);
     }
-    y = p[p.length - 1] || "";
+    z = p[p.length - 1] || "";
   }
-  function w(k) {
+  function x(k) {
     function m(U) {
       H = a.substring(1, U);
       0 < H.indexOf(":") || (H = H.toLowerCase());
@@ -82,7 +82,7 @@ function ia(a, b, e) {
       (S = "/>" === a.substr(v, 2)) && ++v;
       return S;
     }
-    for (var d = 1, x = a.length, v = 2, B = null, S = !1, C, Y, R, aa, H, fa, V; v < x && 9 > d; ++v) {
+    for (var d = 1, w = a.length, v = 2, B = null, S = !1, C, Y, R, aa, H, fa, V; v < w && 9 > d; ++v) {
       switch(C = a.charAt(v), d) {
         case 1:
           E[C] & 4 ? (d = 2, m(v)) : ">" === C ? (d = 9, m(v)) : q() && (d = 9, m(v - 1));
@@ -109,32 +109,32 @@ function ia(a, b, e) {
     }
     if (9 === d) {
       if (!(0 < H.indexOf(":"))) {
-        for (; y;) {
-          if (D[y] && !D[y][H]) {
-            u(k, y, !1);
+        for (; z;) {
+          if ((d = D[z]) && !d[H]) {
+            u(k, z, !1);
           } else {
             break;
           }
         }
       }
-      (S = S || !!ca[H]) || (y = p[p.length] = H);
+      (S = S || !!ca[H]) || (z = p[p.length] = H);
       a = a.substr(v);
       ka(b, H, B, S);
     } else {
       return l(a), !0;
     }
   }
-  var p = [], z = !0, r = -1, y = "", G;
+  var p = [], y = !0, r = -1, z = "", G;
   for (g(); a;) {
-    var A = ea[y];
-    if (z && a.length === e && a.indexOf("<?xml ") === r) {
+    var A = ea[z];
+    if (y && a.length === e && a.indexOf("<?xml ") === r) {
       a = a.substr(r);
       r = 0;
       var c = a.indexOf("?>");
       if (-1 !== c) {
         var t = a.substring(2, c);
         a = a.substr(c + 2);
-        z = !1;
+        y = !1;
         la(b, t);
       } else {
         l(a);
@@ -148,7 +148,7 @@ function ia(a, b, e) {
         return;
       }
     } else if (a.indexOf("</", r) === r && E[a.charAt(r + 2)] & 3) {
-      if (A && ("plaintext" === y ? G = !0 : a.indexOf(y, r) !== r + 2 && a.indexOf(y.toUpperCase(), r) !== r + 2 && (G = !0)), G) {
+      if (A && ("plaintext" === z ? G = !0 : a.indexOf(z, r) !== r + 2 && a.indexOf(z.toUpperCase(), r) !== r + 2 && (G = !0)), G) {
         g(), G = !1;
       } else {
         if (h(), f(p)) {
@@ -158,7 +158,7 @@ function ia(a, b, e) {
     } else if (A) {
       g();
     } else if ("<" === a.charAt(r) && E[a.charAt(r + 1)] & 3) {
-      if (h(), w(p)) {
+      if (h(), x(p)) {
         return;
       }
     } else if (a.indexOf("\x3c!--") === r) {
@@ -177,7 +177,7 @@ function ia(a, b, e) {
       }
     } else if (a.indexOf("<!DOCTYPE ") === r || a.indexOf("<!doctype ") === r) {
       if (a = a.substr(r), r = 0, c = a.indexOf(">"), -1 !== c) {
-        t = a.substring(0, c + 1), a = a.substr(c + 1), z = !1, na(b, t);
+        t = a.substring(0, c + 1), a = a.substr(c + 1), y = !1, na(b, t);
       } else {
         l(a);
         return;
@@ -198,16 +198,16 @@ function M(a) {
   return !!a && a.constructor === Array;
 }
 ;function N(a, b, e) {
-  var g = a, h = O(g), l = 0, f = b(a, null, -1, l / 3), u = -1, w = [u, a, h], p = !1;
+  var g = a, h = O(g), l = 0, f = b(a, null, -1, l / 3), u = -1, x = [a, h, u], p = !1;
   if (Infinity === f || -Infinity === f) {
     return !1;
   }
   if (0 < g.length - h) {
     for (;;) {
       ++u;
-      var z = g[u + h];
-      if (null != z) {
-        f = b(z, g, u + h, l / 3 + 1);
+      var y = g[u + h];
+      if (null != y) {
+        f = b(y, g, u + h, l / 3 + 1);
         if (Infinity === f) {
           return p;
         }
@@ -218,12 +218,9 @@ function M(a) {
           p = !0;
           continue;
         } else {
-          if (1 <= f && (u += f, p = !0), O(z) < z.length) {
-            w[l] = u;
+          if (1 <= f && (u += f, p = !0), O(y) < y.length) {
+            x.splice(l + 2, 1, u, g = y, h = O(y), u = -1);
             l += 3;
-            w[l] = u = -1;
-            w[l + 1] = g = z;
-            w[l + 2] = h = O(z);
             continue;
           } else if (!e) {
             continue;
@@ -233,17 +230,17 @@ function M(a) {
         if (0 === l) {
           break;
         }
-        w.length = l;
+        x.splice(l, 3);
         l -= 3;
-        u = w[l];
-        g = w[l + 1];
-        h = w[l + 2];
+        g = x[l];
+        h = x[l + 1];
+        u = x[l + 2];
         if (!e) {
           continue;
         }
-        z = g[u + h];
+        y = g[u + h];
       }
-      f = e(z, g, u + h, l / 3 + 1);
+      f = e(y, g, u + h, l / 3 + 1);
       if (Infinity === f) {
         return p;
       }
@@ -307,11 +304,11 @@ function ta(a, b, e) {
   return a;
 }
 function ua(a) {
-  function b(z, r) {
+  function b(y, r) {
     l = l || {};
-    l[W(z, " ")] = "0px" === r ? 0 : J(W(r, " "));
+    l[W(y, " ")] = "0px" === r ? 0 : J(W(r, " "));
   }
-  for (var e = 0, g = a.length, h = 0, l = null, f, u, w = "", p; h < g; ++h) {
+  for (var e = 0, g = a.length, h = 0, l = null, f, u, x = "", p; h < g; ++h) {
     f = a.charAt(h);
     switch(e) {
       case 0:
@@ -330,10 +327,10 @@ function ua(a) {
         u = h;
         e = 3;
       case 3:
-        '"' === f || "'" === f ? (w = f, e = 4) : ";" === f && (b(p, a.substring(u, h)), e = 0);
+        '"' === f || "'" === f ? (x = f, e = 4) : ";" === f && (b(p, a.substring(u, h)), e = 0);
         break;
       case 4:
-        w === f && (w = "", e = 3);
+        x === f && (x = "", e = 3);
     }
     3 <= e && b(p, a.substring(u));
   }
@@ -341,9 +338,9 @@ function ua(a) {
 }
 ;function va(a, b) {
   function e(c, t, k) {
-    function m(d, x) {
+    function m(d, w) {
       for (; 0 <= c.indexOf(d);) {
-        c = c.split(d).join(x);
+        c = c.split(d).join(w);
       }
     }
     k && (c = c.replace(/([\uFF01-\uFF60\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF])\s([\uFF01-\uFF60\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF])/g, "$1$2"));
@@ -374,11 +371,11 @@ function ua(a) {
       return d.split("\n").join("").split("\t").join("").split("\f").join("").split(" ").join("");
     }
     var m;
-    for (N(c, function(d, x, v) {
+    for (N(c, function(d, w, v) {
       if (3 === Q(d)) {
         var B = "" + (P(d) ? d : d[1]);
         if (k(B)) {
-          d = x.splice;
+          d = w.splice;
           if (t) {
             B = T(B, "\n");
           } else {
@@ -390,10 +387,10 @@ function ua(a) {
               }
             }
           }
-          d.call(x, v, 1, B);
+          d.call(w, v, 1, B);
           return Infinity;
         }
-        x.splice(v, 1);
+        w.splice(v, 1);
         return -1;
       }
     }); m = g(c);) {
@@ -414,13 +411,13 @@ function ua(a) {
       if (3 === Q(k)) {
         var q = g(c), d = "" + (P(k) ? k : k[1]);
         d = d.split("\n");
-        var x = 0;
-        for (q = d.length - (q && m === q[1] && n === q[2] ? 0 : 1); x < q; ++x) {
-          d[x] = ra(d[x], "\t\f ");
+        var w = 0;
+        for (q = d.length - (q && m === q[1] && n === q[2] ? 0 : 1); w < q; ++w) {
+          d[w] = ra(d[w], "\t\f ");
         }
         d = d.join("\n");
         if ("\n" === d && t) {
-          return k = t[0], q = t[1], x = t[2], P(k) ? q[x] += d : k[1] += d, m.splice(n, 1), -1;
+          return k = t[0], q = t[1], w = t[2], P(k) ? q[w] += d : k[1] += d, m.splice(n, 1), -1;
         }
         P(k) ? m[n] = d : k[1] = d;
         t = [k, m, n];
@@ -429,13 +426,13 @@ function ua(a) {
     }
   }
   function f(c, t) {
-    for (var k = O(c), m = c.length, n, q, d, x, v; k < m; ++k) {
-      n = c[k], 3 === Q(n) && (q = q || k, d = d || n, x = k, v = n);
+    for (var k = O(c), m = c.length, n, q, d, w, v; k < m; ++k) {
+      n = c[k], 3 === Q(n) && (q = q || k, d = d || n, w = k, v = n);
     }
-    q && (M(d) && (d = d[1]), M(v) && (v = v[1]), q !== x || t ? (K(d) && !t && (d = I(d), d = T(d, "\n"), c[q] = J(d)), K(v) && (v = I(v), v = W(v, "\n"), c[x] = J(v))) : K(d) && (d = I(d), d = W(T(d, "\n"), "\n"), c[q] = J(d)));
+    q && (M(d) && (d = d[1]), M(v) && (v = v[1]), q !== w || t ? (K(d) && !t && (d = I(d), d = T(d, "\n"), c[q] = J(d)), K(v) && (v = I(v), v = W(v, "\n"), c[w] = J(v))) : K(d) && (d = I(d), d = W(T(d, "\n"), "\n"), c[q] = J(d)));
   }
   b = b || {};
-  var u = -1 !== ["normal", !0, "aggressive"].indexOf(b.trimWhitespaces), w = "aggressive" === b.trimWhitespaces, p = !!b.removeNewlineBetweenFullWidthChars, z = !1 !== b.keepCDATASections, r = !1 !== b.keepComments, y = !0 === b.keepEmptyConditionalComment, G = b.instructionAttrPrefix || ":", A;
+  var u = -1 !== ["normal", !0, "aggressive"].indexOf(b.trimWhitespaces), x = "aggressive" === b.trimWhitespaces, p = !!b.removeNewlineBetweenFullWidthChars, y = !1 !== b.keepCDATASections, r = !1 !== b.keepComments, z = !0 === b.keepEmptyConditionalComment, G = b.instructionAttrPrefix || ":", A;
   N(a, function(c, t, k) {
     var m = c[0], n = c[1], q = 1;
     switch(Q(c)) {
@@ -445,7 +442,7 @@ function ua(a) {
       case 3:
         M(c) || (n = c);
         if (K(n)) {
-          if (A || (n = I(n), u && (n = e(n, w, p))), "" !== n) {
+          if (A || (n = I(n), u && (n = e(n, x, p))), "" !== n) {
             t[k] = n;
           } else {
             return t.splice(k, 1), -1;
@@ -453,7 +450,7 @@ function ua(a) {
         }
         break;
       case 4:
-        if (!z) {
+        if (!y) {
           return t.splice(k, 1), -1;
         }
         break;
@@ -464,7 +461,7 @@ function ua(a) {
         break;
       case 15:
         c = t[k - 1];
-        if (!y && c && 14 === c[0]) {
+        if (!z && c && 14 === c[0]) {
           return t.splice(k - 1, 2), -2;
         }
         break;
@@ -477,7 +474,7 @@ function ua(a) {
           t = q - 1;
           k = 0;
           n = sa(c[t]);
-          var x = n[1], v = n[2];
+          var w = n[1], v = n[2];
           n = n[0];
           for (B in d) {
             if (d = 0 === B.indexOf(G)) {
@@ -486,13 +483,13 @@ function ua(a) {
             }
             ++k;
           }
-          c[t] = ta(n, x, v);
+          c[t] = ta(n, w, v);
           0 === k && c.splice(q, 1);
         }
-        qa[m] && w ? h(c, !1) : pa[m] ? (h(c, !0), w && l(c), A = c) : oa[m] ? f(A = c) : ("xmp" === m || "plaintext" === m) && f(c, !0);
+        qa[m] && x ? h(c, !1) : pa[m] ? (h(c, !0), x && l(c), A = c) : oa[m] ? f(A = c) : ("xmp" === m || "plaintext" === m) && f(c, !0);
     }
   }, function(c, t, k) {
-    if (!y) {
+    if (!z) {
       switch(Q(c)) {
         case 13:
         case 16:
@@ -510,12 +507,12 @@ function wa(a) {
     e = "";
   }
   var e = "", g, h, l;
-  N(a, function(f, u, w, p) {
+  N(a, function(f, u, x, p) {
     if (e && g !== p) {
       return b(), 1;
     }
     if (3 === Q(f)) {
-      return e = P(f) ? e + f : e + f[1], u.splice(w, 1), g = p, h = u, l = w, -1;
+      return e = P(f) ? e + f : e + f[1], u.splice(x, 1), g = p, h = u, l = x, -1;
     }
     if (e) {
       return b(), 1;
@@ -588,7 +585,7 @@ function ka(a, b, e, g) {
         var u = f;
         delete e[l];
       } else if ("class" === l) {
-        var w = f;
+        var x = f;
         delete e[l];
       } else {
         if ("style" === l) {
@@ -598,11 +595,11 @@ function ka(a, b, e, g) {
             continue;
           }
           var p = void 0;
-          var z = f, r = [], y = -1;
-          for (p in z) {
-            f = z[p];
+          var y = f, r = [], z = -1;
+          for (p in y) {
+            f = y[p];
             "0px" === f && (f = 0);
-            for (var G = ++y, A, c = [], t = p.split(""), k = t.length; k;) {
+            for (var G = ++z, A, c = [], t = p.split(""), k = t.length; k;) {
               A = t[--k], "A" <= A && "Z" >= A && (A = "-" + A.toLowerCase()), c[k] = A;
             }
             A = c.join("");
@@ -617,7 +614,7 @@ function ka(a, b, e, g) {
       }
     }
   }
-  b = [ta(b, u, w)];
+  b = [ta(b, u, x)];
   h && (b[1] = e);
   a.$.push(b);
   g || (b.unshift(17), a.$ = b, a.fa.push(b));
@@ -654,8 +651,8 @@ X.ELEMENT_START_TAG = 17;
 X.ELEMENT_END_TAG = 18;
 X.gulp = function(a, b) {
   const e = require("plugin-error"), g = require("through2"), h = b || {}, l = h.prettify;
-  let f = 0, u = 0, w = 0;
-  return g.obj(function(p, z, r) {
+  let f = 0, u = 0, x = 0;
+  return g.obj(function(p, y, r) {
     if (p.isNull()) {
       return r();
     }
@@ -664,15 +661,15 @@ X.gulp = function(a, b) {
     }
     if (".html" === p.extname || ".htm" === p.extname || ".xhtml" === p.extname || ".php" === p.extname) {
       try {
-        const y = p.contents.toString(z), G = performance.now(), A = X(y, !1, a, h);
+        const z = p.contents.toString(y), G = performance.now(), A = X(z, !1, a, h);
         ++f;
-        u += y.length;
-        w += performance.now() - G;
+        u += z.length;
+        x += performance.now() - G;
         p.contents = Buffer.from(JSON.stringify(A, null, l ? "    " : ""));
         p.stem += p.extname;
         p.extname = ".json";
-      } catch (y) {
-        return this.emit("error", new e("html2json", y)), r();
+      } catch (z) {
+        return this.emit("error", new e("html2json", z)), r();
       }
     }
     r(null, p);
@@ -680,9 +677,9 @@ X.gulp = function(a, b) {
     console.log("[html2json] done!");
     console.log("  Number of files: " + f);
     console.log("  Total file size: " + (u / 100 | 0) / 10 + "KB");
-    console.log("  Total Time     : " + (w | 0) + "ms");
-    console.log("  Time per file  : " + (w / f * 100 | 0) / 100 + "ms");
-    console.log("  Time per size  : " + (w / u * 1E5 | 0) + "ms/100KB");
+    console.log("  Total Time     : " + (x | 0) + "ms");
+    console.log("  Time per file  : " + (x / f * 100 | 0) / 100 + "ms");
+    console.log("  Time per size  : " + (x / u * 1E5 | 0) + "ms/100KB");
     p();
   });
 };
